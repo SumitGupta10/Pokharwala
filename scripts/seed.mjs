@@ -1,5 +1,6 @@
 // Copies the catalogue in src/lib/catalog.js into MongoDB.
 // Run after you change names, prices or pack sizes:  npm run seed
+import dns from "node:dns";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,13 @@ loadEnv();
 if (!process.env.MONGODB_URI) {
   console.error("MONGODB_URI is not set in .env.local");
   process.exit(1);
+}
+
+// Some Windows machines show Node only 127.0.0.1 as the DNS server, which breaks
+// the lookup Atlas (mongodb+srv://) needs. Use public DNS in that case.
+if (process.env.MONGODB_URI.startsWith("mongodb+srv://")) {
+  const servers = dns.getServers();
+  if (servers.length > 0 && servers.every((s) => s.startsWith("127.") || s === "::1")) dns.setServers(["8.8.8.8", "1.1.1.1"]);
 }
 
 await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 6000 });
