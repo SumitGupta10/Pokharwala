@@ -6,7 +6,8 @@ import { inr } from "@/lib/format";
 import { tones } from "@/lib/catalog";
 
 // `index` staggers the slide-in when several cards appear together.
-export default function ProductCard({ product, index = 0 }) {
+// Pass a product already run through localizeProduct(), plus the page's `t`.
+export default function ProductCard({ product, index = 0, t = (en) => en }) {
   const tone = tones[product.tone] || tones.pond;
   const from = Math.min(...product.variants.map((v) => v.price));
   const first = product.variants[0];
@@ -26,7 +27,7 @@ export default function ProductCard({ product, index = 0 }) {
           )}
           {!product.inStock && (
             <span className="absolute right-6 top-6 z-10 rounded-full bg-lotus px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-white">
-              Sold out
+              {t("Sold out", "स्टॉक ख़त्म")}
             </span>
           )}
           <span className="doorway-frame doorway-frame-wide" style={{ "--door": tone.bg }}>
@@ -48,7 +49,7 @@ export default function ProductCard({ product, index = 0 }) {
           <div className="relative z-10 mt-auto flex items-end justify-between gap-3 pt-4">
             <p className="leading-tight">
               <span className="block text-[0.7rem] font-medium text-muted">
-                {product.variants.length > 1 ? `From · ${first.label}` : first.label}
+                {product.variants.length > 1 ? `${t("From", "शुरुआत")} · ${first.label}` : first.label}
               </span>
               <span className="font-display text-[1.45rem] font-semibold text-ink">{inr(from)}</span>
             </p>

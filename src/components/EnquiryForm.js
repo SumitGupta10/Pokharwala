@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import { CheckIcon } from "./Icons";
+import { useLang } from "./LangProvider";
+import { fieldError } from "@/lib/errors-hi";
 
 const empty = { name: "", phone: "", email: "", business: "", city: "", quantity: "", message: "", website: "" };
 
 export default function EnquiryForm({ type = "contact" }) {
   const wholesale = type === "wholesale";
+  const { lang, t } = useLang();
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -32,10 +35,10 @@ export default function EnquiryForm({ type = "contact" }) {
         setForm(empty);
       } else {
         setErrors(data.errors || {});
-        setError(data.message || "Could not send. Please try again.");
+        setError(data.message || t("Could not send. Please try again.", "भेजा नहीं जा सका। कृपया फिर से कोशिश करें।"));
       }
     } catch {
-      setError("Network problem. Please try again.");
+      setError(t("Network problem. Please try again.", "नेटवर्क में दिक्कत है। कृपया फिर से कोशिश करें।"));
     }
     setBusy(false);
   }
@@ -46,10 +49,14 @@ export default function EnquiryForm({ type = "contact" }) {
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-leaf text-white">
           <CheckIcon width={28} height={28} strokeWidth={2.6} />
         </span>
-        <h3 className="mt-4 text-2xl font-semibold text-cream">We have your {wholesale ? "enquiry" : "message"}</h3>
-        <p className="mt-2 text-muted">We will call or message you back on the number you shared.</p>
+        <h3 className="mt-4 text-2xl font-semibold text-cream">
+          {wholesale
+            ? t("We have your enquiry", "आपकी पूछताछ हमें मिल गई है")
+            : t("We have your message", "आपका संदेश हमें मिल गया है")}
+        </h3>
+        <p className="mt-2 text-muted">{t("We will call or message you back on the number you shared.", "हम आपके दिए नंबर पर कॉल या संदेश करके जवाब देंगे।")}</p>
         <button type="button" className="btn btn-ghost mt-6" onClick={() => setSent(false)}>
-          Send another
+          {t("Send another", "एक और भेजें")}
         </button>
       </div>
     );
@@ -59,7 +66,7 @@ export default function EnquiryForm({ type = "contact" }) {
     <div className={`field ${props.wrap || ""}`}>
       <label htmlFor={`q-${name}`}>
         {label}
-        {props.optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
+        {props.optional && <span className="ml-1 font-normal text-muted">{t("(optional)", "(वैकल्पिक)")}</span>}
       </label>
       <input
         id={`q-${name}`}
@@ -73,20 +80,20 @@ export default function EnquiryForm({ type = "contact" }) {
         maxLength={props.maxLength || 120}
         aria-invalid={errors[name] ? "true" : undefined}
       />
-      {errors[name] && <p className="field-error">{errors[name]}</p>}
+      {errors[name] && <p className="field-error">{fieldError(errors[name], lang)}</p>}
     </div>
   );
 
   return (
     <form onSubmit={submit} noValidate className="card grid gap-4 p-6 sm:grid-cols-2 sm:p-8">
-      {input("name", "Your name", { autoComplete: "name" })}
-      {input("phone", "Mobile number", { type: "tel", inputMode: "numeric", autoComplete: "tel-national", maxLength: 14 })}
-      {input("email", "Email", { type: "email", autoComplete: "email", optional: true })}
-      {input("city", "City", { autoComplete: "address-level2", optional: true })}
-      {wholesale && input("business", "Business name", { optional: true })}
-      {wholesale && input("quantity", "Quantity needed", { placeholder: "e.g. 50 kg of 5 Suta, monthly", optional: true })}
+      {input("name", t("Your name", "आपका नाम"), { autoComplete: "name" })}
+      {input("phone", t("Mobile number", "मोबाइल नंबर"), { type: "tel", inputMode: "numeric", autoComplete: "tel-national", maxLength: 14 })}
+      {input("email", t("Email", "ईमेल"), { type: "email", autoComplete: "email", optional: true })}
+      {input("city", t("City", "शहर"), { autoComplete: "address-level2", optional: true })}
+      {wholesale && input("business", t("Business name", "दुकान/कंपनी का नाम"), { optional: true })}
+      {wholesale && input("quantity", t("Quantity needed", "कितनी मात्रा चाहिए"), { placeholder: t("e.g. 50 kg of 5 Suta, monthly", "जैसे 5 सूता 50 किलो, हर महीने"), optional: true })}
       <div className="field sm:col-span-2">
-        <label htmlFor="q-message">{wholesale ? "Anything else we should know" : "Message"}</label>
+        <label htmlFor="q-message">{wholesale ? t("Anything else we should know", "और कुछ जो हमें जानना चाहिए") : t("Message", "संदेश")}</label>
         <textarea id="q-message" className="input min-h-28" value={form.message} onChange={set("message")} maxLength={1000} />
       </div>
       {/* Hidden from people; bots that fill it are ignored. */}
@@ -99,7 +106,7 @@ export default function EnquiryForm({ type = "contact" }) {
       )}
       <div className="sm:col-span-2">
         <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={busy}>
-          {busy ? "Sending…" : wholesale ? "Request a quote" : "Send message"}
+          {busy ? t("Sending…", "भेजा जा रहा है…") : wholesale ? t("Request a quote", "कोटेशन माँगें") : t("Send message", "संदेश भेजें")}
         </button>
       </div>
     </form>

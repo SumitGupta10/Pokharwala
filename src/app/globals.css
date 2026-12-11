@@ -38,8 +38,22 @@
 }
 
 @theme inline {
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), var(--font-deva-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), var(--font-deva-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Hindi: Devanagari needs a little more line height, no negative tracking, and
+   no all-caps letter spacing (it has no capitals and spacing breaks the joined letters). */
+html[data-lang="hi"] h1,
+html[data-lang="hi"] h2,
+html[data-lang="hi"] h3,
+html[data-lang="hi"] .font-display {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+html[data-lang="hi"] .eyebrow,
+html[data-lang="hi"] .uppercase {
+  letter-spacing: 0.02em;
 }
 
 html {

@@ -1,4 +1,7 @@
+"use client";
+
 import { PuffShape } from "./PackArt";
+import { useLang } from "./LangProvider";
 
 // Artwork in the style of Mithila (Madhubani) painting: bold ink outlines, double
 // lines, flat colour and the region's favourite motifs: fish, peacock, lotus, sun.
@@ -157,6 +160,7 @@ const wave = (x, y, n) => `M${x} ${y} ` + Array.from({ length: n }, () => "q 14 
 
 // The full painting: two fish and two peacocks around a lotus pond, under the sun.
 export function MithilaScene({ className = "" }) {
+  const { t } = useLang();
   return (
     <svg
       viewBox="0 0 900 320"
@@ -164,7 +168,10 @@ export function MithilaScene({ className = "" }) {
       className={`mithila ${className}`}
       data-draw
       role="img"
-      aria-label="Mithila painting of two fish and two peacocks around a lotus pond, with the sun above"
+      aria-label={t(
+        "Mithila painting of two fish and two peacocks around a lotus pond, with the sun above",
+        "मिथिला पेंटिंग: कमल वाले पोखर के चारों ओर दो मछलियाँ और दो मोर, ऊपर सूरज"
+      )}
     >
       <rect x="1" y="1" width="898" height="318" rx="22" fill={C.paper} />
       <g style={{ "--d": "0s" }}>

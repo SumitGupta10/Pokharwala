@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "./CartProvider";
 import { toCartItem } from "./QuickAdd";
+import { useLang } from "./LangProvider";
 import { MinusIcon, PlusIcon } from "./Icons";
 import { inr } from "@/lib/format";
 import { MAX_QTY_PER_LINE } from "@/lib/pricing";
@@ -11,6 +12,7 @@ import { MAX_QTY_PER_LINE } from "@/lib/pricing";
 export default function ProductBuy({ product }) {
   const { add } = useCart();
   const router = useRouter();
+  const { t } = useLang();
   const [sku, setSku] = useState(product.variants[0].sku);
   const [qty, setQty] = useState(1);
   const variant = product.variants.find((v) => v.sku === sku) || product.variants[0];
@@ -22,13 +24,14 @@ export default function ProductBuy({ product }) {
         <span className="font-display text-5xl font-semibold text-cream">{inr(variant.price)}</span>
         <span className="text-sm text-muted">
           {variant.label}
-          {per100 ? ` · ${inr(per100)} per 100 g` : ""} · incl. all taxes
+          {per100 ? t(` · ${inr(per100)} per 100 g`, ` · ${inr(per100)} प्रति 100 ग्राम`) : ""}
+          {t(" · incl. all taxes", " · सभी टैक्स शामिल")}
         </span>
       </div>
 
       {product.variants.length > 1 && (
         <fieldset className="mt-7">
-          <legend className="text-sm font-semibold text-ink">Pack size</legend>
+          <legend className="text-sm font-semibold text-ink">{t("Pack size", "पैक का साइज़")}</legend>
           <div className="mt-2.5 flex flex-wrap gap-2.5">
             {product.variants.map((v) => {
               const selected = v.sku === sku;
@@ -52,16 +55,16 @@ export default function ProductBuy({ product }) {
       {product.inStock ? (
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <div className="inline-flex h-[3.1rem] items-center rounded-full border-[1.5px] border-line bg-paper">
-            <button type="button" className="grid h-full w-12 place-items-center text-cream disabled:opacity-40" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity">
+            <button type="button" className="grid h-full w-12 place-items-center text-cream disabled:opacity-40" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label={t("Decrease quantity", "मात्रा घटाएँ")}>
               <MinusIcon width={18} height={18} />
             </button>
             <span className="w-8 text-center text-base font-bold" aria-live="polite">{qty}</span>
-            <button type="button" className="grid h-full w-12 place-items-center text-cream disabled:opacity-40" onClick={() => setQty((q) => Math.min(MAX_QTY_PER_LINE, q + 1))} disabled={qty >= MAX_QTY_PER_LINE} aria-label="Increase quantity">
+            <button type="button" className="grid h-full w-12 place-items-center text-cream disabled:opacity-40" onClick={() => setQty((q) => Math.min(MAX_QTY_PER_LINE, q + 1))} disabled={qty >= MAX_QTY_PER_LINE} aria-label={t("Increase quantity", "मात्रा बढ़ाएँ")}>
               <PlusIcon width={18} height={18} />
             </button>
           </div>
           <button type="button" className="btn btn-primary h-[3.1rem] flex-1 sm:flex-none sm:px-9" onClick={(e) => add(toCartItem(product, variant), qty, { from: e.currentTarget })}>
-            Add to cart
+            {t("Add to cart", "टोकरी में डालें")}
           </button>
           <button
             type="button"
@@ -71,11 +74,13 @@ export default function ProductBuy({ product }) {
               router.push("/checkout");
             }}
           >
-            Buy now
+            {t("Buy now", "अभी खरीदें")}
           </button>
         </div>
       ) : (
-        <p className="mt-7 rounded-2xl border border-line bg-paper px-5 py-4 font-semibold text-muted">Sold out for now. Please check back soon.</p>
+        <p className="mt-7 rounded-2xl border border-line bg-paper px-5 py-4 font-semibold text-muted">
+          {t("Sold out for now. Please check back soon.", "अभी स्टॉक ख़त्म है। कृपया कुछ दिन बाद फिर देखें।")}
+        </p>
       )}
     </div>
   );

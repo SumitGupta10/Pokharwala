@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Puff } from "./PackArt";
+import { useLang } from "./LangProvider";
 
 // The front door of the house, shown every time the site is opened or reloaded.
 // Two door leaves cover the page with the name on them while the 3D makhana
@@ -13,6 +14,7 @@ const HOLD_MS = 1500; // doors stay shut this long once the makhana are on scree
 const SWING_MS = 1300;
 
 export default function Loader() {
+  const { t } = useLang();
   const [state, setState] = useState("show"); // show -> open (doors swinging) -> gone
   const [live3d, setLive3d] = useState(false);
 
@@ -60,7 +62,7 @@ export default function Loader() {
       <noscript>
         <style>{".loader{display:none}"}</style>
       </noscript>
-      <div className={`loader ${state === "open" ? "is-open" : ""}`} role="status" aria-label="Loading">
+      <div className={`loader ${state === "open" ? "is-open" : ""}`} role="status" aria-label={t("Loading", "लोड हो रहा है")}>
         <div className="door door-l" aria-hidden="true" />
         <div className="door door-r" aria-hidden="true" />
         <div className="loader-brand relative text-center">
@@ -71,11 +73,11 @@ export default function Loader() {
               <Puff size={34} />
             </div>
           )}
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">Welcome to the house of</p>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{t("Welcome to the house of", "आपका स्वागत है")}</p>
           <p className="mt-3 font-display text-4xl font-semibold text-cream sm:text-6xl">
             Pokhar<span className="text-gold">wala</span>
           </p>
-          <p className="mt-3 text-xs font-bold uppercase tracking-[0.28em] text-cream/70">Phool makhana from Bihar</p>
+          <p className="mt-3 text-xs font-bold uppercase tracking-[0.28em] text-cream/70">{t("Phool makhana from Bihar", "बिहार का फूल मखाना")}</p>
           <div className="loader-bar" aria-hidden="true" />
         </div>
       </div>

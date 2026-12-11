@@ -21,7 +21,7 @@ export function publicOrder(order) {
     orderNumber: order.orderNumber,
     status: order.status,
     paymentStatus: order.payment?.status || "pending",
-    items: order.items.map((i) => ({ name: i.name, variantLabel: i.variantLabel, qty: i.qty, price: i.price })),
+    items: order.items.map((i) => ({ slug: i.slug, name: i.name, variantLabel: i.variantLabel, qty: i.qty, price: i.price })),
     subtotal: order.subtotal,
     shippingFee: order.shippingFee,
     total: order.total,

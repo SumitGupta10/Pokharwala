@@ -55,7 +55,8 @@ const windowPuffs = [
 // The product pack illustration. Colours come from the product's `tone`.
 export default function PackArt({ product, className = "" }) {
   const tone = tones[product.tone] || tones.pond;
-  const title = product.name.replace(/ Makhana$/i, "").replace(/^Roasted /i, "");
+  // The printed pack is always in English, whatever language the page is in.
+  const title = (product.nameEn || product.name).replace(/ Makhana$/i, "").replace(/^Roasted /i, "");
   const lines = wrapWords(title, 13);
   const id = `clip-${product.slug}`;
 

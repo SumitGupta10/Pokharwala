@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PuffShape } from "./PackArt";
 import { FishShape } from "./MithilaArt";
 import { popBurst } from "@/lib/fx";
+import { useLang } from "./LangProvider";
 
 const mound = [
   // back row
@@ -56,6 +57,7 @@ function Lotus({ x, y, s = 1 }) {
 // The hero picture. The fish swim around the bowl, the puffs drift with the
 // mouse, and tapping the bowl throws makhana into the air.
 export default function HeroArt() {
+  const { t } = useLang();
   const wrap = useRef(null);
   const [swim, setSwim] = useState(false);
   const [pops, setPops] = useState(0);
@@ -90,7 +92,7 @@ export default function HeroArt() {
 
   return (
     <div ref={wrap} className="hero-art relative mx-auto aspect-square w-full max-w-[34rem]" onPointerMove={onMove} onPointerLeave={onLeave}>
-      <svg viewBox="0 0 520 520" className="mithila h-full w-full" role="img" aria-label="A brass bowl heaped with phool makhana on a lotus pond, with two fish swimming around it">
+      <svg viewBox="0 0 520 520" className="mithila h-full w-full" role="img" aria-label={t("A brass bowl heaped with phool makhana on a lotus pond, with two fish swimming around it", "कमल वाले पोखर पर फूल मखाने से भरा पीतल का कटोरा, जिसके चारों ओर दो मछलियाँ तैर रही हैं")}>
         <defs>
           <radialGradient id="pond" cx="0.35" cy="0.3" r="0.9">
             <stop offset="0" stopColor="#1C5A45" />
@@ -173,22 +175,26 @@ export default function HeroArt() {
         type="button"
         onClick={pop}
         className="absolute left-[20%] top-[34%] h-[50%] w-[60%] cursor-pointer rounded-full"
-        aria-label="Toss the makhana in the bowl"
+        aria-label={t("Toss the makhana in the bowl", "कटोरे में मखाना उछालें")}
       />
 
       {/* floating puffs follow the mouse a little */}
 
       <div className="parallax pointer-events-none absolute -left-1 top-[14%] hidden rounded-2xl border border-line bg-paper px-4 py-3 shadow-xl sm:block" style={{ "--depth": -14 }}>
-        <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-leaf">Hand-sorted</p>
-        <p className="font-display text-lg font-semibold text-cream">4, 5 &amp; 6 Suta grades</p>
+        <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-leaf">{t("Hand-sorted", "हाथ से छाँटा")}</p>
+        <p className="font-display text-lg font-semibold text-cream">{t("4, 5 & 6 Suta grades", "4, 5 और 6 सूता ग्रेड")}</p>
       </div>
       <div className="parallax pointer-events-none absolute -right-1 bottom-[12%] hidden rounded-2xl bg-pond px-4 py-3 text-cream shadow-xl sm:block" style={{ "--depth": 16 }}>
-        <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-gold">Roasted range</p>
-        <p className="font-display text-lg font-semibold">Never fried</p>
+        <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-gold">{t("Roasted range", "भुना मखाना")}</p>
+        <p className="font-display text-lg font-semibold">{t("Never fried", "कभी तला नहीं")}</p>
       </div>
 
       <p className="pointer-events-none absolute bottom-[3%] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-paper/95 px-3.5 py-1.5 text-xs font-bold text-cream shadow-lg" aria-live="polite">
-        {pops === 0 ? "Tap the bowl" : pops < 5 ? `Tossed ${pops} time${pops === 1 ? "" : "s"}. Again!` : "Fresh from Mithila, every time"}
+        {pops === 0
+          ? t("Tap the bowl", "कटोरे पर टैप करें")
+          : pops < 5
+            ? t(`Tossed ${pops} time${pops === 1 ? "" : "s"}. Again!`, `${pops} बार उछाला। फिर से!`)
+            : t("Fresh from Mithila, every time", "हर बार मिथिला से ताज़ा")}
       </p>
     </div>
   );

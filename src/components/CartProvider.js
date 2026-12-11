@@ -5,6 +5,8 @@ import Link from "next/link";
 import { MAX_QTY_PER_LINE } from "@/lib/pricing";
 import { CheckIcon } from "./Icons";
 import { flyToCart, popBurst } from "@/lib/fx";
+import { useLang } from "./LangProvider";
+import { productName, variantLabel } from "@/lib/catalog-hi";
 
 const CartContext = createContext(null);
 const STORAGE_KEY = "mk_cart_v1";
@@ -15,6 +17,7 @@ export function CartProvider({ children }) {
   const [ready, setReady] = useState(false);
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(null);
+  const { lang, t } = useLang();
 
   // Load the saved cart, then refresh names, prices and stock from the server.
   useEffect(() => {
@@ -75,7 +78,7 @@ export function CartProvider({ children }) {
       return [...current, { ...item, qty: Math.min(MAX_QTY_PER_LINE, qty) }];
     });
     if (!silent) {
-      setToast({ name: item.name, variantLabel: item.variantLabel });
+      setToast({ slug: item.slug, name: item.name, variantLabel: item.variantLabel });
       clearTimeout(toastTimer.current);
       toastTimer.current = setTimeout(() => setToast(null), 3200);
     }
@@ -115,11 +118,13 @@ export function CartProvider({ children }) {
             <CheckIcon width={18} height={18} />
           </span>
           <span className="min-w-0 flex-1 text-sm">
-            <span className="block truncate font-semibold">{toast.name}</span>
-            <span className="text-cream/70">{toast.variantLabel} added to cart</span>
+            <span className="block truncate font-semibold">{productName(toast.slug, toast.name, lang)}</span>
+            <span className="text-cream/70">
+              {t(`${toast.variantLabel} added to cart`, `${variantLabel(toast.variantLabel, lang)} टोकरी में जोड़ा गया`)}
+            </span>
           </span>
           <Link href="/cart" onClick={() => setToast(null)} className="shrink-0 rounded-full bg-gold px-3.5 py-1.5 text-sm font-semibold text-pond-deep">
-            View cart
+            {t("View cart", "टोकरी देखें")}
           </Link>
         </div>
       )}

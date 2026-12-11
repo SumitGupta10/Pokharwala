@@ -5,12 +5,14 @@ import { useRef, useState } from "react";
 import { Puff } from "./PackArt";
 import { ArrowIcon } from "./Icons";
 import { popBurst } from "@/lib/fx";
+import { useLang } from "./LangProvider";
 
 const TOTAL = 24;
 
 // A small game that shows where makhana comes from: every puff starts as a hard,
 // black seed. Hover or tap a seed to pop it.
 export default function PopField() {
+  const { t } = useLang();
   const [popped, setPopped] = useState(() => Array(TOTAL).fill(false));
   const field = useRef(null);
   const count = popped.filter(Boolean).length;
@@ -39,10 +41,13 @@ export default function PopField() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
       <div>
-        <p className="eyebrow">Try it yourself</p>
-        <h2 className="mt-2 text-4xl font-semibold text-cream sm:text-5xl">Every puff starts as a hard black seed.</h2>
+        <p className="eyebrow">{t("Try it yourself", "ख़ुद आज़माइए")}</p>
+        <h2 className="mt-2 text-4xl font-semibold text-cream sm:text-5xl">{t("Every puff starts as a hard black seed.", "हर मखाना एक सख़्त काले बीज से शुरू होता है।")}</h2>
         <p className="mt-4 max-w-md leading-relaxed text-muted">
-          In Mithila the seeds are roasted in iron pans, then struck by hand so the white puff bursts out of its shell. Hover over the seeds, or tap them, to pop your own.
+          {t(
+            "In Mithila the seeds are roasted in iron pans, then struck by hand so the white puff bursts out of its shell. Hover over the seeds, or tap them, to pop your own.",
+            "मिथिला में बीजों को लोहे की कड़ाही में भूना जाता है, फिर हाथ से पीटा जाता है ताकि सफ़ेद मखाना अपने छिलके से फूटकर बाहर आ जाए। बीजों पर माउस ले जाइए या टैप कीजिए, और अपना मखाना फोड़िए।"
+          )}
         </p>
 
         <div className="mt-7 flex items-end gap-4">
@@ -50,22 +55,22 @@ export default function PopField() {
             {count}
             <span className="text-2xl text-muted"> / {TOTAL}</span>
           </p>
-          <p className="pb-1 text-sm font-semibold text-leaf">{done ? "All popped!" : "popped"}</p>
+          <p className="pb-1 text-sm font-semibold text-leaf">{done ? t("All popped!", "सब फूट गए!") : t("popped", "फूटे")}</p>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
           {done ? (
             <>
               <Link href="/shop" className="btn btn-primary">
-                Now taste the real thing <ArrowIcon width={18} height={18} />
+                {t("Now taste the real thing", "अब असली स्वाद चखिए")} <ArrowIcon width={18} height={18} />
               </Link>
               <button type="button" className="btn btn-ghost" onClick={() => setPopped(Array(TOTAL).fill(false))}>
-                Start again
+                {t("Start again", "फिर से शुरू करें")}
               </button>
             </>
           ) : (
             <button type="button" className="btn btn-ghost" onClick={popAll}>
-              Pop them all
+              {t("Pop them all", "सबको फोड़ें")}
             </button>
           )}
         </div>
@@ -79,7 +84,7 @@ export default function PopField() {
             className={`seed ${isPopped ? "is-popped" : ""}`}
             onClick={() => pop(i)}
             onPointerEnter={(e) => e.pointerType === "mouse" && pop(i)}
-            aria-label={isPopped ? "Popped makhana" : "Makhana seed, press to pop"}
+            aria-label={isPopped ? t("Popped makhana", "फूटा हुआ मखाना") : t("Makhana seed, press to pop", "मखाने का बीज, फोड़ने के लिए दबाएँ")}
             aria-pressed={isPopped}
           >
             <span className="seed-shell seed-shell-left" aria-hidden="true" />

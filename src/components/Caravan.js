@@ -1,4 +1,7 @@
+"use client";
+
 import { Sack } from "./Mural";
+import { useLang } from "./LangProvider";
 import { PuffShape } from "./PackArt";
 
 // The painting in the wholesale header, in the Mithila (Madhubani) style: an
@@ -43,8 +46,9 @@ function DotFlower({ x, y }) {
 }
 
 export default function Caravan({ className = "" }) {
+  const { t } = useLang();
   return (
-    <svg viewBox="0 0 460 360" className={`mithila ${className}`} data-draw role="img" aria-label="Mithila painting of an elephant carrying sacks of makhana">
+    <svg viewBox="0 0 460 360" className={`mithila ${className}`} data-draw role="img" aria-label={t("Mithila painting of an elephant carrying sacks of makhana", "मिथिला पेंटिंग: मखाने की बोरियाँ ढोता हाथी")}>
       {/* the picture frame */}
       <rect x="3" y="3" width="454" height="354" rx="26" fill={C.sand} />
       <g style={{ "--d": "0s" }}>

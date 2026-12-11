@@ -1,4 +1,7 @@
+"use client";
+
 import { FishShape, Lotus, Peacock, Sun } from "./MithilaArt";
+import { useLang } from "./LangProvider";
 import { PuffShape } from "./PackArt";
 
 // The round painting in page headers, in the Mithila (Madhubani) style: a
@@ -168,6 +171,15 @@ const labels = {
   peacock: "a peacock, with makhana circling it",
 };
 
+const labelsHi = {
+  basket: "कमल वाले पोखर में मखाने की टोकरी के चारों ओर तैरती दो मछलियाँ",
+  sun: "सूरज, जिसके चारों ओर मखाने घूम रहे हैं",
+  sacks: "मखाने की दो भरी बोरियों के चारों ओर तैरती दो मछलियाँ",
+  lotus: "कमल के चारों ओर तैरती दो मछलियाँ",
+  parcel: "बँधा हुआ पार्सल, जिसके चारों ओर मखाने घूम रहे हैं",
+  peacock: "मोर, जिसके चारों ओर मखाने घूम रहे हैं",
+};
+
 function Bud({ x, y, flip = false }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`}>
@@ -202,12 +214,16 @@ function DotFlower({ x, y }) {
 }
 
 export default function Mural({ kind = "basket", dark = false, className = "" }) {
+  const { t } = useLang();
   const k = kinds[kind] || kinds.basket;
   const outer = dark ? { "--ink-c": C.cream } : {};
   const orbit = 92;
 
   return (
-    <svg viewBox="0 0 420 400" className={`mithila ${className}`} data-draw role="img" aria-label={`Mithila painting of ${labels[kind] || labels.basket}, ringed by sun rays`}>
+    <svg viewBox="0 0 420 400" className={`mithila ${className}`} data-draw role="img" aria-label={t(
+        `Mithila painting of ${labels[kind] || labels.basket}, ringed by sun rays`,
+        `मिथिला पेंटिंग: ${labelsHi[kind] || labelsHi.basket}, चारों ओर सूरज की किरणों का घेरा`
+      )}>
       {/* ring of sun rays, turning slowly */}
       <g className="mural-spin mural-rev" style={{ "--d": "0.9s", ...outer }}>
         {Array.from({ length: 24 }, (_, i) => (
